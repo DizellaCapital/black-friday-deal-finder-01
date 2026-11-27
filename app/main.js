@@ -83,7 +83,7 @@ function listPage() {
   <div><label for="signal">Verdict</label><select id="signal">${option("all", "Any verdict", state.signal)}${signals.map((s) => option(s, SIGNAL_LABEL[s], state.signal)).join("")}</select></div>
   <div><label for="sort">Sort by</label><select id="sort">${option("off", "Biggest % off", state.sort)}${option("saved", "Most dollars saved", state.sort)}${option("priceAsc", "Price: low to high", state.sort)}${option("priceDesc", "Price: high to low", state.sort)}</select></div>
 </div>
-<p class="count"><b>${list.length}</b> of ${deals.length} deals shown &middot; prices checked 27 Nov 2026, 07:00 UTC</p>
+<p class="count"><b>${list.length}</b> of ${deals.length} deals shown &middot; prices checked 27 Nov 2026</p>
 <p class="legend">Verdicts: New low = lowest price ever seen &middot; Strong price = a big cut below the usual price &middot; Routine sale = a real but small discount &middot; Inflated sale = padded “was” price.</p>
 ${list.length === 0 ? `<div class="empty"><p>No deal matches those filters.</p><p>Try clearing the search or lowering the minimum discount.</p></div>` : `<ul class="grid">${list.map(card).join("")}</ul>`}`;
 }
@@ -140,11 +140,17 @@ function render() {
 function refreshGrid() {
   const list = filtered();
   const grid = app.querySelector(".grid");
+  const empty = app.querySelector(".empty");
   const count = app.querySelector(".count");
-  if (count) count.innerHTML = `<b>${list.length}</b> of ${deals.length} deals shown &middot; prices checked 27 Nov 2026, 07:00 UTC`;
-  if (grid) grid.outerHTML = list.length === 0
+  if (count) count.innerHTML = `<b>${list.length}</b> of ${deals.length} deals shown &middot; prices checked 27 Nov 2026`;
+  // When a search narrows to zero results the grid is replaced by the empty
+  // message, so a later search that matches again must restore the grid from
+  // the empty message too — otherwise the list never comes back.
+  const html = list.length === 0
     ? `<div class="empty"><p>No deal matches those filters.</p><p>Try clearing the search or lowering the minimum discount.</p></div>`
     : `<ul class="grid">${list.map(card).join("")}</ul>`;
+  if (grid) grid.outerHTML = html;
+  else if (empty) empty.outerHTML = html;
 }
 
 window.addEventListener("hashchange", render);

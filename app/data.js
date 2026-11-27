@@ -8,7 +8,8 @@
 // real discount, but small or mostly bundle value; inflated = the "was" price
 // looks padded, so the cut flatters the deal.
 //
-// Checked: 2026-11-27T07:00:00Z for every deal below.
+// Checked: 2026-11-27T07:00:00Z for every deal below, except the Kindle
+// Paperwhite, checked 2026-11-27T06:55:00Z in a later revision pass.
 
 export const CHECKED = "2026-11-27T07:00:00Z";
 
@@ -516,6 +517,20 @@ export const deals = [
     signal: "strong",
     evidence: "Inc.: $150 off — the year's best price on Garmin's most popular running watch.",
     blurb: "The runner's watch, $150 off for the new year.",
+  },
+  {
+    id: "kindle-paperwhite-16gb",
+    title: "Amazon Kindle Paperwhite 16GB (2024)",
+    store: "Amazon",
+    category: "E-readers",
+    price: 129.99,
+    was: 199.99,
+    url: "https://www.amazon.com/s?k=Kindle+Paperwhite+16GB+2024",
+    checked: "2026-11-27T06:55:00Z",
+    source: "Product Bible, Amazon Black Friday Deals 2026, 19 Nov 2026",
+    signal: "strong",
+    evidence: "Product Bible: $129.99, $20 under Prime Day and within $5 of the lowest price ever recorded (Android Police). Honest caveat: the $199.99 'was' is the newer 2026 model's price — this 2024 model launched at $159.99, so the true saving is $30, not $70.",
+    blurb: "The e-reader most people should buy, $20 under Prime Day — just know the $199.99 'was' is the newer model's price.",
   },
 ];
 

@@ -22,6 +22,12 @@ import { buildDossier } from "./vendor/makefun-frontend.ts";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
+// Fail fast with a readable message if the site itself is missing, instead
+// of letting cpSync throw a bare ENOENT halfway through the hand-in.
+if (!existsSync(join(here, "app", "index.html"))) {
+  throw new Error("app/index.html is missing — nothing to hand in");
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, "app"), join(out, "app"), { recursive: true });
 mkdirSync(join(out, "screenshots"), { recursive: true });

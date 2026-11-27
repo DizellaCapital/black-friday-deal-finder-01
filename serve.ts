@@ -57,7 +57,14 @@ createServer((request, response) => {
     "content-length": size,
     "cache-control": "no-store",
   });
-  createReadStream(file).pipe(response);
+  const stream = createReadStream(file);
+  stream.on("error", () => {
+    // The file vanished between the stat and the read: end the response
+    // instead of leaving the browser hanging on a broken pipe.
+    if (!response.headersSent) response.writeHead(500);
+    response.end("error");
+  });
+  stream.pipe(response);
 }).listen(port, "127.0.0.1", () => {
   console.log(`app/ is on http://localhost:${port}`);
 });

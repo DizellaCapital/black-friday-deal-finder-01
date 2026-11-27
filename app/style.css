@@ -23,6 +23,10 @@ body {
   line-height: 1.45;
 }
 a { color: var(--blue); }
+a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
 .top {
   background: #14161f;
   color: #fff;
